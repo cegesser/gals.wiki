@@ -20,9 +20,9 @@ Para este tutorial serão feitos o analisador léxico e o sintático, e os exemp
 
 ## Especificação Léxica
 
-A primeira coisa a se fazer em uma especificação léxica e saber quais os tokens que deverão ser reconhecidos pelo analisador.
+A primeira coisa a se fazer em uma especificação léxica e saber quais os _tokens_ que deverão ser reconhecidos pelo analisador.
 
-Como neste exemplo vão ser precisos números, operadores e parênteses, já é possível ter uma idéia de quais tokens serão precisos:
+Como neste exemplo vão ser precisos números, operadores e parênteses, já é possível ter uma idéia de quais _tokens_ serão precisos:
 
 * NUMERO
 * \+
@@ -46,7 +46,7 @@ Esta definição diz que D (digito) é qualquer letra entre 0 e 9.
 
 ### Tokens
 
-Os tokens para este exemplo são definidos da seguinte forma:
+Os _tokens_ para este exemplo são definidos da seguinte forma:
 
     "+"
     "-"
@@ -57,11 +57,33 @@ Os tokens para este exemplo são definidos da seguinte forma:
     NUMERO : {D}+
      : [\s\t\n\r]*
 
-Primeiro são definidos os operadores. Uma grupo de caracteres entre aspas define um tokens cuja representação é a de string entre aspas.
+Primeiro são definidos os operadores. Uma grupo de caracteres entre aspas define um _tokens_ cuja representação é a de string entre aspas.
 
-Em seguida é definido NUMERO. Para este token é fornecida uma expressão regular para representá-lo. Nesta expressão é utilizada a definição regular anteriormente definida. Um NUMERO é um D (digito) repetido uma ou mais vezes. Para utilizar uma definição deve-se colocá-la entre { e }.
+Em seguida é definido NUMERO. Para este _token_ é fornecida uma expressão regular para representá-lo. Nesta expressão é utilizada a definição regular anteriormente definida. Um NUMERO é um D (digito) repetido uma ou mais vezes. 
+Para utilizar uma definição deve-se colocá-la entre { e }.
 
-Por fim é descrita uma expressão sem um token associado. Isto indica ao analisador que ele deve ignorar esta expressão sempre que encontrá-la. Neste caso devem ser ignorados espaço em branco (\s), tabulação (\t) e quebra de linha (\n e \r).
+Por fim é descrita uma expressão sem um _token_ associado. Isto indica ao analisador que ele deve ignorar esta expressão sempre que encontrá-la. Neste caso devem ser ignorados espaço em branco (\s), tabulação (\t) e quebra de linha (\n e \r).
+
+### Expressões Regulares
+Esta tabela ilustra as possíbilidades de expressões regulares. Quaisquer combinações entre estes padrões é possível. Espaços em branco são ignorados (exceto entre " e ").
+
+
+|Combinação|Efeito|    
+|---|---|   
+| a | reconhece a  |  
+| ab | reconhece a seguido de b  |   
+| a\|b | reconhece a ou b |
+| [abc]	| recohece a, b ou c |
+| [^abc] | reconhece qualquer caractere, exceto a, b e c |
+| [a-z]	| reconhece a, b, c, ... ou z |
+| a* |reconhece zero ou mais a's |
+| a+ | reconhece um ou mais a's |
+| a? | reconhece um a ou nenhum a. |
+| (a\|b)* | reconhece qualquer número de a's ou b's |
+| . | reconhece qualquer caractere, exceto quebra de linha |
+| \123 | reconhace o caractere ASCII 123 (decimal) |
+
+Os operadores posfixos (*, + e ?) tem prioridade máxima. Em seguida está a concatenação e por fim a união ( | ). Parenteses podem ser utulisador para agrupar símbolos e driblar prioridades.
 
 Especificação Sintática
 
