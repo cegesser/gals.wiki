@@ -259,57 +259,61 @@ Para utilizar os analisadores gerados pelo GALS, deve seguir os seguintes passos
 
 ### Em Java
 
-    Lexico lexico = new Lexico();
-    Sintatico sintatico = new Sintatico();
-    Semantico semantico = new Semantico();
+```java
+Lexico lexico = new Lexico();
+Sintatico sintatico = new Sintatico();
+Semantico semantico = new Semantico();
     
-    ...
+...
     
-    lexico.setInput( /* entrada */ );
-    
-    try
-    {
-        sintatico.parse(lexico, semantico); 
-    }
-    catch ( LexicalError e )
-    {
-        //Trada erros léxicos
-    }
-    catch ( SintaticError e )
-    {
-        //Trada erros sintáticos
-    }
-    catch ( SemanticError e )
-    {
-        //Trada erros semânticos
-    }
+lexico.setInput( /* entrada */ );
+  
+try
+{
+    sintatico.parse(lexico, semantico); 
+}
+catch ( LexicalError e )
+{
+    //Trada erros léxicos
+}
+catch ( SintaticError e )
+{
+    //Trada erros sintáticos
+}
+catch ( SemanticError e )
+{
+    //Trada erros semânticos
+}
+```
     
 ### Em C++
 
-    Lexico lexico;
-    Sintatico sintatico;
-    Semantico semantico;
-    
-    ...
-    
-    lexico.setInput( /* entrada */ );
-    
-    try
-    {
-        sintatico.parse(&lexico, &semantico); 
-    }
-    catch ( LexicalError &e )
-    {
-        //Trada erros léxicos
-    }
-    catch ( SintaticError &e )
-    {
-        //Trada erros sintáticos
-    }
-    catch ( SemanticError &e )
-    {
-        //Trada erros semânticos
-    }
+```c++
+Lexico lexico;
+Sintatico sintatico;
+Semantico semantico;
+   
+...
+ 
+lexico.setInput( /* entrada */ );
+
+try
+{
+    sintatico.parse(&lexico, &semantico); 
+}
+catch ( LexicalError &e )
+{
+    //Trada erros léxicos
+}
+catch ( SintaticError &e )
+{
+    //Trada erros sintáticos
+}
+catch ( SemanticError &e )
+{
+    //Trada erros semânticos
+}
+```
     
 ### Em Delphi
 
