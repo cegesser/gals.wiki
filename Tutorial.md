@@ -83,10 +83,44 @@ Esta tabela ilustra as possíbilidades de expressões regulares. Quaisquer combi
 | . | reconhece qualquer caractere, exceto quebra de linha |
 | \123 | reconhace o caractere ASCII 123 (decimal) |
 
+###Caracteres especiais
+
+Os caracteres " \ | * + ? ( ) [ ] { } . ^ - possuem significado especial. Para utilizá-los como caracteres normais deve-se precedê-los por \, ou colocá-los entre " e ". Qualquer sequancia de caractateres entre " e " é tratada como caracteres ordinários.
+
+|Combinação|Efeito|    
+|---|---| 
+| \\+     | reconhece + |
+| "+*"   | reconhece + seguido de * |
+| "a""b" | reconhece a, seguido de ", seguido de b |
+| \\"     | reconhece " |
+
+Existem ainda os caracteres não imprimíveis, representados por sequancias de escape
+
+|Combinação|Efeito|    
+|---|---| 
+| \n   | Line Feed |
+| \r   | Carriage Return |
+| \s   | Espaço |
+| \t   | Tabulação |
+| \b   | Backspace |
+| \e   | Esc |
+| \XXX | O caractere ASCII XXX (XXX é um número decimal) |
+
 Os operadores posfixos (*, + e ?) tem prioridade máxima. Em seguida está a concatenação e por fim a união ( | ). Parenteses podem ser utulisador para agrupar símbolos e driblar prioridades.
 
-Especificação Sintática
+### Outras Formas de especificar tokens
+Pode-se definir ainda um tokens como sendo um caso particular de um outro token. Por exemplo:
 
-Implementação do Semântico
+    ID : [a-z A-Z][a-z A-Z 0-9]* //letra seguida de zero ou mais letras ou dígito
 
-Criando um programa de teste
+    BEGIN = ID : "begin"
+    END   = ID : "end"
+    WHILE = ID : "while"
+
+Assim define-se que BEGIN, END e WHILE são casos especiais de ID. Sempre que o analisador encontrar um ID ele procura na lista de casos especiais para ver se este ID não é um BEGIN ou um WHILE.
+
+## Especificação Sintática
+
+## Implementação do Semântico
+
+## Criando um programa de teste
