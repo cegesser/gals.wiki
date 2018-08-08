@@ -317,39 +317,41 @@ catch ( SemanticError &e )
     
 ### Em Delphi
 
-    lexico : TLexico;
-    sintatico : TSintatico;
-    semantico : TSemantico;
+```delphi
+lexico : TLexico;
+sintatico : TSintatico;
+semantico : TSemantico;
     
-    ...
+...
     
-    lexico := TLexico.create;
-    sintatico := TSintatico.create;
-    semantico := TSemantico.create;
+lexico := TLexico.create;
+sintatico := TSintatico.create;
+semantico := TSemantico.create;
     
-    ... 
+... 
     
-    lexico.setInput( /* entrada */ );
+lexico.setInput( /* entrada */ );
     
-    try
-        sintatico.parse(lexico, semantico); 
-    except
-      on e : ELexicalError do
-        //Trada erros léxicos
+try
+    sintatico.parse(lexico, semantico); 
+except
+  on e : ELexicalError do
+    //Trada erros léxicos
     
-      on e : ESintaticError do
-        //Trada erros sintáticos
+  on e : ESintaticError do
+    //Trada erros sintáticos
     
-      on e : ESemanticError do
-        //Trada erros semânticos
+  on e : ESemanticError do
+    //Trada erros semânticos
     
-    end;
+end;
     
-    ...
+...
     
-    lexico.destroy;
-    sintatico.destroy;
-    semantico.destroy;
+lexico.destroy;
+sintatico.destroy;
+semantico.destroy;
+```
     
 ### Mesagens de Erro
 
